@@ -1,0 +1,29 @@
+# Python
+backend/venv/
+backend/__pycache__/
+backend/.env
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/dist-electron/
+node_modules/
+
+# Data lourde
+data/
+*.tar.gz
+*.zip
+
+# OS
+.DS_Store
+*.log
+.venv/
+
+
+# Environnements Python
+.venv/
+venv/
+__pycache__/

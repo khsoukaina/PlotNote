@@ -1,0 +1,240 @@
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html, body, #root {
+  width: 100%; height: 100%;
+  background: transparent !important;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* ─── Conteneur FAB ─── */
+.fab-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+}
+
+/* ─── Bouton FAB — cercle pur HTML ─── */
+.cine-fab {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff2030, #b00710);
+  box-shadow:
+    0 4px 15px rgba(229,9,20,0.7),
+    0 2px 6px  rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  outline: none;
+  user-select: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+  /* Clip strict au cercle — élimine tout pixel carré */
+  clip-path: circle(50%);
+  /* Évite l'antialiasing blanc */
+  isolation: isolate;
+}
+
+.cine-fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 22px rgba(229,9,20,0.85), 0 2px 8px rgba(0,0,0,0.5);
+}
+.cine-fab:active { transform: scale(0.93); }
+.cine-fab-emoji  { font-size: 24px; pointer-events: none; line-height: 1; }
+
+.cine-fab.active::after {
+  content: '';
+  position: absolute;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: rgba(229,9,20,0.35);
+  animation: pulse 2s infinite;
+  pointer-events: none;
+}
+@keyframes pulse {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  70%  { transform: scale(1.7); opacity: 0;   }
+  100% { transform: scale(1.7); opacity: 0;   }
+}
+
+.cine-fab-badge {
+  position: absolute; top: -2px; right: -2px;
+  background: #1db954; color: white; border-radius: 50%;
+  width: 17px; height: 17px; font-size: 10px; font-weight: bold;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ─── Panneau ─── */
+.cine-panel {
+  position: fixed; top:0; left:0; right:0; bottom:0;
+  background: #141414;
+  display: flex; flex-direction: column; overflow: hidden;
+  animation: panelIn 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes panelIn {
+  from { opacity:0; transform: scale(0.92); }
+  to   { opacity:1; transform: scale(1);    }
+}
+
+.cine-panel-header {
+  background: #1a1a1a; padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  flex-shrink: 0; -webkit-app-region: drag;
+}
+.cine-panel-header * { -webkit-app-region: no-drag; }
+.cine-panel-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 700; color: #fff; user-select: none;
+}
+.cine-panel-title span { color: #e50914; }
+.cine-panel-controls   { display: flex; gap: 6px; }
+.cine-ctrl-btn {
+  width: 26px; height: 26px; border-radius: 50%; border: none;
+  cursor: pointer; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  transition: filter 0.15s;
+}
+.cine-ctrl-btn:hover     { filter: brightness(1.3); }
+.cine-ctrl-minimize { background: #f59e0b; color: #000; }
+.cine-ctrl-close    { background: #ef4444; color: #fff; }
+
+.cine-tabs {
+  display: flex; background: #1a1a1a;
+  border-bottom: 1px solid rgba(255,255,255,0.07); flex-shrink: 0;
+}
+.cine-tab {
+  flex:1; padding: 10px 0; background: none; border: none;
+  color: #666; font-size: 12px; cursor: pointer;
+  border-bottom: 2px solid transparent; font-weight: 500;
+  transition: color 0.15s;
+}
+.cine-tab.active { color: #e50914; border-bottom: 2px solid #e50914; }
+.cine-tab:hover  { color: #ccc; }
+
+.cine-panel-body {
+  flex:1; overflow-y: auto; overflow-x: hidden; padding: 14px;
+  scrollbar-width: thin; scrollbar-color: #333 transparent;
+}
+.cine-panel-body::-webkit-scrollbar       { width: 4px; }
+.cine-panel-body::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+.cine-search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.cine-input {
+  flex:1; background: #2a2a2a; border: 1px solid #333;
+  border-radius: 10px; padding: 10px 12px; color: #fff;
+  font-size: 13px; outline: none; transition: border-color 0.2s;
+}
+.cine-input:focus        { border-color: #e50914; }
+.cine-input::placeholder { color: #555; }
+.cine-btn-primary {
+  background: #e50914; border: none; border-radius: 10px;
+  color: white; padding: 10px 14px; cursor: pointer;
+  font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.cine-btn-primary:hover    { background: #c8000f; }
+.cine-btn-primary:disabled { background: #555; cursor: not-allowed; }
+
+.cine-movie-card {
+  display: flex; gap: 12px; background: #1e1e1e;
+  border-radius: 12px; padding: 12px; margin-bottom: 14px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.cine-poster { width:60px; height:90px; border-radius:8px; object-fit:cover; flex-shrink:0; }
+.cine-poster-placeholder {
+  width:60px; height:90px; border-radius:8px; background:#2a2a2a;
+  display:flex; align-items:center; justify-content:center;
+  font-size:28px; flex-shrink:0;
+}
+.cine-movie-title    { font-size:14px; font-weight:700; margin:0 0 4px; color:#fff; }
+.cine-movie-overview { font-size:11px; color:#888; margin:0 0 8px; line-height:1.4; }
+.cine-movie-meta     { display:flex; gap:6px; flex-wrap:wrap; }
+.cine-badge          { background:#2a2a2a; border-radius:20px; padding:3px 8px; font-size:11px; color:#aaa; }
+.cine-badge.green    { background:#1a3a1a; color:#1db954; }
+
+.cine-timer-box {
+  background:#1e1e1e; border-radius:12px; padding:12px;
+  margin-bottom:14px; border:1px solid rgba(255,255,255,0.05);
+}
+.cine-timer-display {
+  font-family:'Courier New',monospace; font-size:28px; font-weight:700;
+  color:#e50914; text-align:center; letter-spacing:3px; margin-bottom:10px;
+}
+.cine-timer-controls { display:flex; gap:8px; align-items:center; }
+.cine-btn-play {
+  background:#1db954; border:none; border-radius:50%;
+  width:38px; height:38px; color:white; font-size:16px;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; transition:background 0.15s;
+}
+.cine-btn-play.pause { background:#e50914; }
+.cine-slider { flex:1; accent-color:#e50914; cursor:pointer; }
+
+.cine-chat-messages { display:flex; flex-direction:column; gap:10px; margin-bottom:12px; }
+.cine-msg {
+  max-width:88%; padding:10px 13px; border-radius:14px;
+  font-size:13px; line-height:1.5; animation:msgIn 0.18s ease;
+}
+@keyframes msgIn {
+  from { opacity:0; transform:translateY(6px); }
+  to   { opacity:1; transform:translateY(0);   }
+}
+.cine-msg.user {
+  background:#e50914; color:white;
+  align-self:flex-end; border-bottom-right-radius:4px;
+}
+.cine-msg.assistant {
+  background:#252525; color:#e8e8e8;
+  align-self:flex-start; border-bottom-left-radius:4px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.cine-msg-label {
+  font-size:10px; font-weight:700; opacity:0.7;
+  margin-bottom:3px; text-transform:uppercase; letter-spacing:0.5px;
+}
+.cine-typing { display:flex; gap:4px; padding:4px 0; }
+.cine-typing span {
+  width:7px; height:7px; border-radius:50%;
+  background:#555; animation:typing 1.2s infinite;
+}
+.cine-typing span:nth-child(2) { animation-delay:0.2s; }
+.cine-typing span:nth-child(3) { animation-delay:0.4s; }
+@keyframes typing {
+  0%,60%,100% { transform:translateY(0);    background:#555;    }
+  30%          { transform:translateY(-6px); background:#e50914; }
+}
+.cine-suggestions { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.cine-sugg-btn {
+  background:#2a2a2a; border:1px solid #383838; border-radius:20px;
+  color:#ccc; font-size:11px; padding:5px 10px; cursor:pointer;
+}
+.cine-sugg-btn:hover { background:#e50914; border-color:#e50914; color:white; }
+.cine-chat-input-row {
+  display:flex; gap:8px; background:#1e1e1e;
+  border-radius:12px; padding:8px;
+  border:1px solid rgba(255,255,255,0.07);
+}
+.cine-chat-input {
+  flex:1; background:transparent; border:none;
+  color:#fff; font-size:13px; outline:none; padding:4px 6px;
+}
+.cine-chat-input::placeholder { color:#555; }
+.cine-send-btn {
+  background:#e50914; border:none; border-radius:8px;
+  width:34px; height:34px; color:white; cursor:pointer;
+  font-size:15px; display:flex; align-items:center;
+  justify-content:center; flex-shrink:0;
+}
+.cine-send-btn:hover    { background:#c8000f; }
+.cine-send-btn:disabled { background:#444; cursor:not-allowed; }
+
+.cine-empty { text-align:center; padding:30px 10px; color:#555; }
+.cine-empty-icon { font-size:40px; margin-bottom:8px; }
+.cine-empty-text { font-size:13px; line-height:1.6; }
