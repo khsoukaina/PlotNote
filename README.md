@@ -1,3 +1,3 @@
-# PlotNote
+# PlotNote 🍿
 
-Just for fun ;)
+For every cinephile who's survived a movie night with someone who treats the screen like a Q&A session.
