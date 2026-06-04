@@ -1,1 +1,3 @@
 # PlotNote
+
+Just for fun ;)
